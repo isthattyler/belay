@@ -1,0 +1,242 @@
+/* BELAY - Lock Overlay Styles */
+
+#belay-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 10, 11, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.belay-overlay-content {
+  background: linear-gradient(135deg, #1a1a1e 0%, #0f0f11 100%);
+  border: 2px solid rgba(237, 122, 15, 0.4);
+  border-radius: 16px;
+  padding: 32px;
+  max-width: 480px;
+  width: 90%;
+  box-shadow:
+    0 0 60px rgba(237, 122, 15, 0.2),
+    0 0 120px rgba(237, 122, 15, 0.1),
+    inset 0 0 40px rgba(237, 122, 15, 0.05);
+  animation: belaySlideUp 0.4s ease-out;
+}
+
+@keyframes belaySlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.belay-overlay-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.belay-lock-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(237, 122, 15, 0.15);
+  border: 2px solid rgba(237, 122, 15, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  animation: belayPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes belayPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+
+.belay-overlay-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: #f6b76c;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin: 0;
+  text-shadow: 0 0 20px rgba(237, 122, 15, 0.4);
+}
+
+.belay-overlay-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.belay-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: rgba(15, 15, 17, 0.6);
+  border-radius: 8px;
+  border: 1px solid rgba(42, 42, 47, 0.6);
+}
+
+.belay-stat-label {
+  font-size: 13px;
+  color: #888890;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.belay-stat-value {
+  font-size: 18px;
+  font-weight: 600;
+  font-family: 'JetBrains Mono', 'Consolas', monospace;
+}
+
+.belay-danger {
+  color: #ef4444;
+  text-shadow: 0 0 12px rgba(239, 68, 68, 0.3);
+}
+
+.belay-profit {
+  color: #10b981;
+  text-shadow: 0 0 12px rgba(16, 185, 129, 0.3);
+}
+
+.belay-countdown {
+  color: #f6b76c;
+  text-shadow: 0 0 12px rgba(237, 122, 15, 0.3);
+  font-size: 22px;
+}
+
+.belay-progress-container {
+  margin-bottom: 24px;
+}
+
+.belay-progress-bar {
+  height: 8px;
+  background: rgba(15, 15, 17, 0.8);
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(42, 42, 47, 0.6);
+}
+
+.belay-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #de5f08 0%, #ed7a0f 50%, #f6b76c 100%);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 12px rgba(237, 122, 15, 0.4);
+}
+
+.belay-streak-dots {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.belay-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  font-family: 'JetBrains Mono', monospace;
+  border: 2px solid;
+  transition: all 0.3s ease;
+}
+
+.belay-dot.belay-loss {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #ef4444;
+}
+
+.belay-dot.belay-neutral {
+  background: rgba(56, 56, 63, 0.15);
+  border-color: rgba(56, 56, 63, 0.5);
+  color: #585860;
+}
+
+.belay-overlay-footer {
+  text-align: center;
+  font-size: 13px;
+  color: #666670;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.belay-dismiss-btn {
+  width: 100%;
+  padding: 14px 20px;
+  background: rgba(42, 42, 47, 0.4);
+  border: 1px solid rgba(56, 56, 63, 0.6);
+  border-radius: 8px;
+  color: #888890;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+
+.belay-dismiss-btn:hover {
+  background: rgba(56, 56, 63, 0.6);
+  border-color: rgba(68, 68, 75, 0.8);
+  color: #a0a0a8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 520px) {
+  .belay-overlay-content {
+    padding: 24px;
+    width: 95%;
+  }
+
+  .belay-overlay-title {
+    font-size: 20px;
+  }
+
+  .belay-lock-icon {
+    width: 44px;
+    height: 44px;
+    font-size: 22px;
+  }
+
+  .belay-stat-value {
+    font-size: 16px;
+  }
+
+  .belay-countdown {
+    font-size: 18px;
+  }
+
+  .belay-dot {
+    width: 32px;
+    height: 32px;
+    font-size: 11px;
+  }
+}

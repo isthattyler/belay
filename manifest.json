@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "BELAY",
+  "version": "1.0.0",
+  "description": "Automatically locks your trading account after consecutive losses to prevent tilt trading",
+  "permissions": ["storage", "alarms", "notifications", "scripting"],
+  "host_permissions": ["https://topstepx.com/*", "https://userapi.topstepx.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://topstepx.com/*"],
+      "js": ["main-world.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://topstepx.com/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "world": "ISOLATED",
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
